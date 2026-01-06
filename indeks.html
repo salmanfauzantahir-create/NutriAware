@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NutriAware | AI-Driven Nutrition Platform</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  font-size: 42px;
+  letter-spacing: 2px;
+}
+
+header p {
+  opacity: 0.8;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  margin: 30px auto;
+  padding: 30px;
+  max-width: 500px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0,255,255,0.25);
+}
+
+.card h2 {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background: #00e5ff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #00bcd4;
+}
+
+.result {
+  text-align: center;
+  font-size: 18px;
+}
+
+#riskOutput {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NutriAware</h1>
+  <p>AI-Driven Nutrition Web Platform with Wearable Integration</p>
+</header>
+
+<section class="card">
+  <h2>Personal Nutrition Input</h2>
+
+  <label>Food Consumed Today</label>
+  <input type="text" id="foodInput" placeholder="e.g. rice, fried chicken, vegetables">
+
+  <label>Activity Level (Wearable Data)</label>
+  <select id="activity">
+    <option value="low">Low</option>
+    <option value="moderate">Moderate</option>
+    <option value="high">High</option>
+  </select>
+
+  <label>Sleep Duration (hours)</label>
+  <input type="number" id="sleep" value="6" min="0" max="24">
+
+  <button onclick="analyzeNutrition()">Analyze Nutrition</button>
+</section>
+
+<section class="card result">
+  <h2>AI Risk Assessment</h2>
+  <p id="riskOutput">Waiting for data...</p>
+</section>
+
+<footer>
+  <p>NutriAware © 2045 | Preventive AI for Hidden Hunger</p>
+</footer>
+
+<script>
+/* ================= AI ENGINE ================= */
+
+function analyzeRisk(food, activity, sleep) {
+  let riskScore = 0;
+
+  // Nutrition pattern analysis
+  if (!food.includes("vegetable")) riskScore += 2;
+  if (!food.includes("fruit")) riskScore += 2;
+  if (food.includes("instant") || food.includes("fried")) riskScore += 2;
+
+  // Wearable-based indicators
+  if (activity === "high") riskScore += 1;
+  if (sleep < 6) riskScore += 2;
+
+  if (riskScore <= 2) return "Low Risk of Hidden Hunger";
+  if (riskScore <= 5) return "Moderate Risk of Hidden Hunger";
+  return "High Risk of Hidden Hunger";
+}
+
+/* ================= APP LOGIC ================= */
+
+function analyzeNutrition() {
+  const food = document.getElementById("foodInput").value.toLowerCase();
+  const activity = document.getElementById("activity").value;
+  const sleep = parseInt(document.getElementById("sleep").value);
+
+  if (!food) {
+    document.getElementById("riskOutput").innerText =
+      "Please enter food consumption data.";
+    return;
+  }
+
+  const result = analyzeRisk(food, activity, sleep);
+
+  document.getElementById("riskOutput").innerText =
+    "AI Assessment Result: " + result;
+}
+</script>
+
+</body>
+</html>
